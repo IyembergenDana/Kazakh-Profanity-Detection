@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+# raw downloads and full-text splits are rebuilt by download_data.py + prepare_data.py
+data/raw/
+data/processed/
+data/labeling/review_queue.csv
+results/test_errors.csv

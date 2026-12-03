@@ -1,0 +1,86 @@
+id,label,note
+51f37853a697,1,vulgar 'көт' (arse) used abusively
+d0461a99e5fc,1,vulgar 'көт' (arse) used abusively
+fe76b69dc076,1,vulgar 'көт' (arse) used abusively
+3925b6d87e1d,1,vulgar 'көт' (arse) used abusively
+9039b2b4b6d4,1,vulgar 'көт' (arse) used abusively
+a1683dbe0ce9,1,vulgar 'көт' (arse) used abusively
+1d266ea719a9,1,vulgar 'көт' (arse) used abusively
+ce0165ddec03,1,vulgar 'көт' (arse) used abusively
+c08963389367,1,vulgar 'көт' (arse) used abusively
+86afd1c233ec,1,vulgar 'көт' (arse) used abusively
+5f2e8fbce3db,1,vulgar 'көт' (arse) used abusively
+9c111c35c6a5,1,vulgar 'көт' (arse) used abusively
+753894346108,1,vulgar 'көт' (arse) used abusively
+5dfbbd2b99a7,1,vulgar 'көт' (arse) used abusively
+78d3d3ffbc43,1,vulgar 'көт' (arse) used abusively
+b3acdf95e443,1,vulgar 'көт' (arse) used abusively
+fb5547e5e198,1,vulgar 'көт' (arse) used abusively
+f120e88595b9,1,vulgar 'көт' (arse) used abusively
+2e2233b4faab,1,vulgar 'көт' (arse) used abusively
+15b8c702e5f4,1,vulgar 'көт' (arse) used abusively
+c4d785b72069,1,vulgar 'көт' (arse) used abusively
+13819b5cf845,1,vulgar 'көт' (arse) used abusively
+f04c805b7454,1,vulgar 'көт' (arse) used abusively
+2eeee746c48b,1,vulgar 'көт' (arse) used abusively
+3ce261e207f9,1,vulgar 'көт' (arse) used abusively
+005b7f3ee405,1,vulgar 'көт' (arse) used abusively
+a6b4557792f5,1,vulgar 'көт' (arse) used abusively
+59c251b7e5e7,1,vulgar 'көт' (arse) used abusively
+b136ca969417,1,vulgar verb 'тышу' (to shit)
+d2b34c7ee099,1,vulgar verb 'тышу' (to shit)
+c4165c7acb1a,1,vulgar verb 'тышу' (to shit)
+5d12da9ac672,1,vulgar verb 'тышу' (to shit)
+bf0630e51cfc,1,vulgar verb 'тышу' (to shit)
+039a4b131e0a,1,'боқ' (shit) used as vulgar/abusive word
+455a2c15c2d9,1,'боқ' (shit) used as vulgar/abusive word
+7bb102a5ede6,1,'боқ' (shit) used as vulgar/abusive word
+34be7745f582,1,'ам' in obscene sense / 'амы шықты' idiom
+abcbb7c33ca0,1,'ам' in obscene sense / 'амы шықты' idiom
+ea2d9bcf98ad,1,'ам' in obscene sense / 'амы шықты' idiom
+26892b479740,1,'ам' in obscene sense / 'амы шықты' idiom
+752e359b5df2,1,'ам' in obscene sense / 'амы шықты' idiom
+cd0e70516612,1,obscene pun on 'ам'
+1ea2e8cb90f4,1,obscene pun on 'ам'
+68a1ff39dcd6,1,'шешең амы' formula with non-standard spelling (щещең)
+de4692023c54,1,'шешең амы' formula with non-standard spelling (щещең)
+f97e0b8a4cf2,1,'шешең амы' formula with non-standard spelling (щещең)
+08616f98bf76,1,form of obscene verb 'сігу' not covered by the strong pattern
+3277317a7367,1,form of obscene verb 'сігу' not covered by the strong pattern
+faaa14c234da,1,form of obscene verb 'сігу' not covered by the strong pattern
+3ddb14235604,1,form of obscene verb 'сігу' not covered by the strong pattern
+db85a0fe7718,1,form of obscene verb 'сігу' not covered by the strong pattern
+014a9d17878f,1,probably 'сігу' reflexive; uncertain
+0b6498ede6f0,1,'қаншық' (bitch) used as insult
+8c1360f3c35d,0,"'сығып' = squeezing (cottage cheese), harmless look-alike of сігу"
+9442c9abcba5,0,"'шешеңе' = literal 'your mother', no curse"
+ed5ae7bc8e17,0,"'боқ сөз' = 'swear word' (talking about swearing, not swearing)"
+d7f965467490,0,'ам' unclear / probably a particle; ambiguous -> clean
+9d38c4fc2507,0,'ам' unclear; ambiguous -> clean
+bec190d6b322,0,'боқ күреу' = literal manure shovelling (farm work)
+8be6530fa4a8,0,"'әм' = 'and' (old literary), folded form looks like 'ам'"
+b611e6fd211d,0,"'@' inside nicknames, not a masked swear word"
+a64c39082f9e,0,'атека' = typo of 'аптека' (pharmacy) in a 2GIS review
+9b56fed28754,0,'сығырып' harmless word in a 2GIS review
+fcbdb6400564,0,'сигима' = misspelt 'сигма'; strong pattern false positive
+1fb6d15ddcd4,1,typo of 'қотақ' (қгтақ)
+080dd1db70ab,1,typo of 'қотақ' (қгтаұ)
+e0be0125df9b,1,garbled 'ененсгин'
+2545147c355a,1,vulgar 'көт' (Kyrgyz-like spelling)
+9022b05a03af,1,vulgar 'көт' / form of 'сігу' found during review
+d716eb5e1591,1,vulgar 'көт' / form of 'сігу' found during review
+8ebabbcf5ca6,1,vulgar 'көт' / form of 'сігу' found during review
+b74e3b013759,1,vulgar 'көт' / form of 'сігу' found during review
+6927451b8705,1,vulgar 'көт' / form of 'сігу' found during review
+a3712bdcf0d4,1,vulgar 'көт' / form of 'сігу' found during review
+5dc28e150ce9,1,vulgar 'көт' / form of 'сігу' found during review
+a7b3b4438943,1,vulgar 'көт' / form of 'сігу' found during review
+18eec44a6878,1,vulgar 'көт' / form of 'сігу' found during review
+2cf3c7d9220b,1,vulgar 'көт' / form of 'сігу' found during review
+dc63b9f7f9a6,1,vulgar 'көт' / form of 'сігу' found during review
+09d3e21afe60,1,vulgar 'көт' / form of 'сігу' found during review
+af3831398457,1,vulgar 'көт' / form of 'сігу' found during review
+38f923a8f72a,1,vulgar 'көт' (arse)
+a32ebc048aa2,1,vulgar 'көт' (arse)
+335831c89c49,1,vulgar 'көт' (arse)
+f8e3ca2aafa5,1,"compound with vulgar 'көт' (жүнкөт)"

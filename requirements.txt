@@ -1,0 +1,8 @@
+# Versions used to train the published model (Python 3.9.6):
+# numpy 2.0.2, pandas 2.3.3, scipy 1.13.1, joblib 1.5.3, matplotlib 3.9.4
+scikit-learn==1.6.1      # exact pin: the saved model is a scikit-learn pickle
+numpy>=2.0,<3
+pandas>=2.2,<3
+scipy>=1.13,<2
+joblib>=1.4,<2
+matplotlib>=3.9,<4

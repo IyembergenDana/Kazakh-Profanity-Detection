@@ -1,0 +1,21 @@
+{
+  "test_rows": 770,
+  "test_profane_rows": 90,
+  "threshold": 0.3438264557021259,
+  "precision_profanity": 0.954,
+  "recall_profanity": 0.9222,
+  "f1_profanity": 0.9379,
+  "accuracy": 0.9857,
+  "confusion_matrix": {
+    "true_negative": 676,
+    "false_positive": 4,
+    "false_negative": 7,
+    "true_positive": 83
+  },
+  "subsets": {
+    "russian_only_profanity_rows": 21,
+    "russian_only_profanity_flagged": 1,
+    "2gis_review_rows": 17,
+    "2gis_review_flagged": 0
+  }
+}

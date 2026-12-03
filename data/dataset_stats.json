@@ -1,0 +1,38 @@
+{
+  "seed": 42,
+  "total": 5126,
+  "class_distribution": {
+    "0": 4668,
+    "1": 458
+  },
+  "by_source": {
+    "2gis": {
+      "0": 136
+    },
+    "telegram": {
+      "0": 4532,
+      "1": 458
+    }
+  },
+  "label_source": {
+    "default_clean": 4657,
+    "lexicon_strong": 387,
+    "manual": 82
+  },
+  "russian_only_profanity_labelled_0": 202,
+  "near_duplicate_groups_with_more_than_one_row": 106,
+  "splits": {
+    "train": {
+      "rows": 3549,
+      "profane": 302
+    },
+    "val": {
+      "rows": 807,
+      "profane": 66
+    },
+    "test": {
+      "rows": 770,
+      "profane": 90
+    }
+  }
+}
