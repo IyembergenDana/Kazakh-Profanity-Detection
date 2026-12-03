@@ -12,6 +12,7 @@ GIS_SHA256 = "fb7c70aa83eb17b6ecc9f36164e224c949dccff9a34d55db6f0d0471b452cdfd"
 RAW_DIR = "data/raw"
 PROCESSED_DIR = "data/processed"          # full text, git-ignored, rebuilt by prepare_data.py
 MANUAL_LABELS = "data/labeling/manual_labels.csv"
+EXTRA_EXAMPLES = "data/extra_examples.csv"   # optional: your own rows (text,label), train only
 SPLITS_FILE = "data/splits.csv"           # id, split, label ... (no text) - committed
 
 # --- dataset building ---

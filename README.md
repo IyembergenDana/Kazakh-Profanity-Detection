@@ -28,7 +28,7 @@ cd kazakh-profanity-detector
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python predict.py "Тауар өте жақсы, рахмет!" "Мынау қотақ тауар екен"
+python predict.py 'Тауар өте жақсы, рахмет!' 'Мынау қотақ тауар екен'
 python predict.py            # interactive mode: type a comment, press Enter
 ```
 
@@ -60,6 +60,12 @@ python evaluate.py         # one evaluation on the test split -> results/
 Everything is deterministic (`SEED = 42` in `config.py`). After
 `prepare_data.py`, `git status data/` should show no changes: the rebuilt
 `data/splits.csv` is identical to the committed one.
+
+**Adding your own examples.** Create `data/extra_examples.csv` with columns
+`text,label` and rerun the four commands. These rows are marked
+`author_written` and are placed in the training split only, so they never
+affect validation or test scores. The published model was trained without
+such a file.
 
 | File | Purpose |
 |---|---|

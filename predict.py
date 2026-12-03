@@ -1,6 +1,6 @@
 """Predict on new comments with the saved model (no retraining needed).
 
-    python predict.py "тауар өте жақсы, рахмет"      # one or more comments as arguments
+    python predict.py 'тауар өте жақсы, рахмет'      # one or more comments as arguments
     python predict.py                                 # interactive: type a comment, Enter
 """
 import sys

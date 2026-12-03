@@ -39,6 +39,11 @@ def load_sources() -> pd.DataFrame:
     gis = pd.read_csv(os.path.join(config.RAW_DIR, "reviews_2gis.csv"))
     rows += [(str(t).strip(), "2gis") for t in gis["text"].dropna()]
 
+    # 3) optional hand-written examples added by the author (always go to TRAIN)
+    if os.path.exists(config.EXTRA_EXAMPLES):
+        extra = pd.read_csv(config.EXTRA_EXAMPLES)
+        rows += [(str(t).strip(), "author_written") for t in extra["text"].dropna()]
+
     df = pd.DataFrame(rows, columns=["text", "source"])
     df = df[~df["text"].str.contains(r"\]\(|tg://|\*\*|__")]      # markdown = bot-generated messages
     df["text"] = df["text"].map(scrub_pii)                       # remove links, @handles, phones
@@ -64,6 +69,13 @@ def add_labels(df: pd.DataFrame) -> pd.DataFrame:
         known = df["id"].isin(manual.index)
         df.loc[known, "label"] = df.loc[known, "id"].map(manual).astype(int)
         df.loc[known, "label_source"] = "manual"
+
+    if os.path.exists(config.EXTRA_EXAMPLES):                    # labels given by the author
+        extra = pd.read_csv(config.EXTRA_EXAMPLES)
+        given = dict(zip(extra["text"].map(lambda t: text_id(scrub_pii(str(t).strip()))), extra["label"]))
+        own = df["source"] == "author_written"
+        df.loc[own, "label"] = df.loc[own, "id"].map(given).astype(int)
+        df.loc[own, "label_source"] = "author_written"
     return df
 
 
@@ -98,6 +110,9 @@ def split(df: pd.DataFrame) -> pd.DataFrame:
         return "train"
 
     df["split"] = df["group"].map(bucket)
+    # hand-written examples (and their near-duplicates) never enter validation / test
+    own_groups = df.loc[df["source"] == "author_written", "group"]
+    df.loc[df["group"].isin(own_groups), "split"] = "train"
     return df
 
 
