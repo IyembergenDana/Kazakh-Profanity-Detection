@@ -8,3 +8,4 @@ data/raw/
 data/processed/
 data/labeling/review_queue.csv
 results/test_errors.csv
+data/labeling/check_me.csv
