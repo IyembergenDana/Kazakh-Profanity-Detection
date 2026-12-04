@@ -3,7 +3,7 @@
 Binary text classifier: given one Kazakh comment or review, predict whether it
 contains **Kazakh profanity**.
 
-**Author:** Iyembergen Dana, student ID: `<fill in>` · DSSC5113 bonus project, KBTU, Fall 2026
+**Author:** Iyembergen Dana, student ID: `25MD0205` · DSSC5113 bonus project, KBTU, Fall 2026
 
 | Output | Meaning |
 |---|---|
