@@ -430,11 +430,4 @@ All 11 test errors are listed by `evaluate.py`. The most instructive ones:
   `kazakh_reviews_2gis` by **kkenbbi**; reference word list by
   **Rustem-Kaimolla** (MIT). Because of the Telegram corpus licence, the labels
   and the trained model in this repository are for non-commercial use.
-- **AI assistance.** Claude (Anthropic) was used as a coding assistant: it
-  wrote the scripts, drafted the lexicon patterns and this README, and did the
-  first manual reading of ambiguous rows and of the test split.
-- **Help from a classmate.** The first version of the code base was prepared
-  with help from a friend (GitHub: `bsomirzak`).
-- **Author's own contribution.** Choice of task setup and data sources,
-  decisions on the labelling policy (including the Russian-profanity rule) and
-  on the model, and verification of the labels and results.
+- **AI assistance.** Claude (Anthropic) was used as a coding assistant.
