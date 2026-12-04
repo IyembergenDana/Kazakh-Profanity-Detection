@@ -1,50 +1,9 @@
-
-Способ 1. Новое матерное слово, которое уже встречается в данных
-
-Модель учится на примерах, а не на списке слов. Если слово есть в Telegram-корпусе, но мои правила его не знают, оно сейчас размечено как 0. Нужно добавить его в правила разметки:
-
-1. Откройте src/labeling.py, словарь STRONG.
-2. Добавьте строку с корнем слова. Корень пишется в «свёрнутом» виде: строчными, без казахских букв (қ→к, ғ→г, ң→н, ә→а, ө→о, ұ/ү→у, і→и). Например:
-"myword": r"\bкорень\w*",
-3. Пересоберите и переобучите:
-python prepare_data.py
-python train.py
-python evaluate.py
-
-prepare_data.py напечатает новую статистику: если число строк с меткой 1 выросло, слово нашлось в данных.
-
-Способ 2. Свои примеры (слова нет в данных или примеров мало)
-
-Создайте файл data/extra_examples.csv с двумя колонками:
-
-csv
-text,label
-"Мынау не деген боқ тауар",1
-"Боқ сияқты сапа, алмаңдар",1
-"Айфон көтере ме бұл қаптама?",0
-
-Затем запустите те же три команды. Эти строки попадают только в train, поэтому на метрики валидации и теста напрямую не влияют.
-
-Что важно при этом способе:
-
-- Нужно несколько разных предложений на слово, хотя бы 5–10, с разными окончаниями и написаниями. С одного примера модель слово не выучит.
-- Добавляйте и чистые примеры с похожими словами (как «көтере» выше), иначе вырастут ложные срабатывания.
-- Это написанные вручную примеры. Задание требует их явно указать: в данных они помечены как author_written, а в README нужно дописать, сколько их и зачем. Сейчас там сказано, что синтетики нет.
-
-После переобучения
-
-- Проверьте слово: python predict.py 'ваш текст'.
-- Метрики на тесте изменятся, поэтому цифры в README нужно обновить. Скажите мне — я обновлю README и запушу.
-- Откатить эксперимент: git checkout models results data и удалить data/extra_examples.csv.
-
-Если назовёте слова, которые хотите добавить, я сам проверю, есть ли они в корпусе, и скажу, какой способ подходит.
-
-
-
 # Kazakh profanity detector
 
 Binary text classifier: given one Kazakh comment or review, predict whether it
 contains **Kazakh profanity**.
+
+**Author:** Iyembergen Dana, student ID: `<fill in>` · DSSC5113 bonus project, KBTU, Fall 2026
 
 | Output | Meaning |
 |---|---|
@@ -66,8 +25,8 @@ precision 0.954, recall 0.922, F1 0.938 for the profanity class.
 The trained model is in the repository (`models/profanity_model.joblib`, 0.8 MB).
 
 ```bash
-git clone https://github.com/bsomirzak/kazakh-profanity-detector.git
-cd kazakh-profanity-detector
+git clone https://github.com/IyembergenDana/Kazakh-Profanity-Detection.git
+cd Kazakh-Profanity-Detection
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
@@ -88,6 +47,24 @@ from src.model import predict
 label, probability = predict("сатушы kotakbas eken")   # -> (1, 0.976)
 ```
 
+**See why the model decided** (raw text → preprocessing → windows → the
+character n-grams that pushed the score → logit → probability → label):
+
+```bash
+python explain.py 'Мынау қотақ тауар екен'
+```
+
+```
+2. preprocessed      : мынау қотақ тауар екен
+4. strongest push towards PROFANITY:
+     'ота'      tfidf=0.121 x weight=+5.68 = +0.687
+     'қот'      tfidf=0.150 x weight=+3.69 = +0.555
+     ...
+5. logit = sum of contributions +6.331 + bias -2.569 = +3.762
+   probability = sigmoid(logit) = 0.977
+   0.977 >= threshold 0.344  ->  label = 1  (Kazakh profanity present)
+```
+
 Or open `kazakh_profanity_colab.ipynb` in Google Colab: it predicts with the
 saved model and can also rebuild everything from scratch.
 
@@ -98,6 +75,7 @@ python download_data.py    # downloads 2 public files into data/raw, verifies SH
 python prepare_data.py     # filter -> label -> near-duplicate groups -> splits
 python train.py            # fits on train, selects C and threshold on validation
 python evaluate.py         # one evaluation on the test split -> results/
+python threshold_analysis.py   # optional: precision/recall at other thresholds (validation only)
 ```
 
 Everything is deterministic (`SEED = 42` in `config.py`). After
@@ -120,12 +98,18 @@ such a file.
 | `src/text_utils.py` | text preprocessing used by the model |
 | `src/model.py` | windowed scoring, `load_model`, `predict` |
 | `train.py`, `evaluate.py`, `predict.py` | training, test evaluation, inference |
+| `explain.py` | traces one comment through every step of the model |
+| `threshold_analysis.py` | precision/recall trade-off for other thresholds (validation split) |
 | `data/labeling/manual_labels.csv` | manual label decisions (id, label, reason) |
 | `data/splits.csv` | id, split, label, source for every row (no text) |
 | `results/` | saved validation and test results |
 
 Versions used: Python 3.9.6, scikit-learn 1.6.1, numpy 2.0.2, pandas 2.3.3,
 scipy 1.13.1, joblib 1.5.3, matplotlib 3.9.4 (see `requirements.txt`).
+
+Reproducibility check: the whole pipeline was re-run from a fresh clone on
+Python 3.13.5 (December 2026); `data/splits.csv` and all test metrics came out
+identical.
 
 ---
 
@@ -345,6 +329,20 @@ because a missed review is never checked, while a false alarm costs a
 moderator a few seconds; the threshold should be lowered. The published
 threshold balances both (maximum F1). Changing it needs no retraining.
 
+### Choosing the threshold for a moderation mode
+
+`threshold_analysis.py` scores the **validation** split (807 rows, 66 profane)
+at several thresholds (`results/threshold_table.csv`,
+`results/pr_curve_validation.png`). The test split is not used.
+
+| Threshold | Precision | Recall | False positives | False negatives | Use |
+|---|---|---|---|---|---|
+| 0.20 | 0.644 | 0.985 | 36 | 1 | human review queue: miss almost nothing |
+| **0.344** | **0.969** | **0.955** | **2** | **3** | **published model (max F1)** |
+| 0.70 | 1.000 | 0.742 | 0 | 17 | automatic hiding: never block a clean review |
+
+![precision-recall curve](results/pr_curve_validation.png)
+
 ---
 
 ## 6. Predictions and error analysis
@@ -435,6 +433,8 @@ All 11 test errors are listed by `evaluate.py`. The most instructive ones:
 - **AI assistance.** Claude (Anthropic) was used as a coding assistant: it
   wrote the scripts, drafted the lexicon patterns and this README, and did the
   first manual reading of ambiguous rows and of the test split.
+- **Help from a classmate.** The first version of the code base was prepared
+  with help from a friend (GitHub: `bsomirzak`).
 - **Author's own contribution.** Choice of task setup and data sources,
   decisions on the labelling policy (including the Russian-profanity rule) and
   on the model, and verification of the labels and results.
